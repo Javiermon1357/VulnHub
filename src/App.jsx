@@ -133,7 +133,7 @@ export default function App() {
       <main className="main">
         <header className="topbar">
           <div>
-            <h1>Laboratorio de Vulnerabilidades</h1>
+            <h1>VulnHub</h1>
             <p>Laboratorios vulnerables locales, educativos y aislados en Docker.</p>
           </div>
           <div className={`docker-pill ${docker.running ? 'ok' : 'bad'}`}>

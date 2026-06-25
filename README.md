@@ -1,6 +1,6 @@
-# Laboratorio de Vulnerabilidades
+# VulnHub
 
-Laboratorio de Vulnerabilidades es una aplicación local para Windows que levanta laboratorios vulnerables educativos en contenedores Docker aislados. La interfaz permite seleccionar vulnerabilidades, lanzar o detener laboratorios, ver logs y obtener la URL para Windows o para una VM atacante como Arch Linux.
+VulnHub es una aplicación local para Windows que levanta laboratorios vulnerables educativos en contenedores Docker aislados. La interfaz permite seleccionar vulnerabilidades, lanzar o detener laboratorios, ver logs y obtener la URL para Windows o para una VM atacante como Arch Linux.
 
 Uso previsto: aprendizaje local, CTF y práctica OWASP en entornos autorizados. No está diseñado para atacar sistemas reales ni automatizar explotación contra terceros.
 
@@ -14,7 +14,7 @@ Uso previsto: aprendizaje local, CTF y práctica OWASP en entornos autorizados. 
 ## Instalación en Windows
 
 ```powershell
-cd laboratorio-de-vulnerabilidades
+cd VulnHub
 npm install
 npm run dev
 ```
@@ -52,7 +52,7 @@ Configura en `Ajustes`:
 - `sshPort`: normalmente `22`.
 - `sshUser`: usuario remoto.
 - `sshPrivateKeyPath`: ruta de clave privada en Windows, recomendado.
-- `remoteProjectPath`: ruta remota donde existe este proyecto, por ejemplo `/home/lion/vulnlab-generator/laboratorio-de-vulnerabilidades`.
+- `remoteProjectPath`: ruta remota donde existe este proyecto, por ejemplo `/home/lion/vulnlab-generator/VulnHub`.
 
 La contraseña SSH no se guarda en texto plano y no se usa para ejecución no interactiva. Usa clave privada o `ssh-agent`.
 
@@ -75,9 +75,9 @@ docker compose -p vulnlab-sqli-basic -f labs/sqli-basic/docker-compose.yml logs 
 En modo SSH ejecuta equivalentes remotos:
 
 ```powershell
-ssh usuario@host "cd /ruta/remota/laboratorio-de-vulnerabilidades/labs/sqli-basic && docker compose up -d --build"
-ssh usuario@host "cd /ruta/remota/laboratorio-de-vulnerabilidades/labs/sqli-basic && docker compose down"
-ssh usuario@host "cd /ruta/remota/laboratorio-de-vulnerabilidades/labs/sqli-basic && docker compose logs --tail=100"
+ssh usuario@host "cd /ruta/remota/VulnHub/labs/sqli-basic && docker compose up -d --build"
+ssh usuario@host "cd /ruta/remota/VulnHub/labs/sqli-basic && docker compose down"
+ssh usuario@host "cd /ruta/remota/VulnHub/labs/sqli-basic && docker compose logs --tail=100"
 ```
 
 El usuario no necesita escribirlos normalmente.

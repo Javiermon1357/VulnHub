@@ -103,7 +103,7 @@ export default function SettingsPanel({ settings, setSettings }) {
             </label>
             <label>
               Ruta remota del proyecto
-              <input value={form.remoteProjectPath || ''} onChange={(event) => setForm({ ...form, remoteProjectPath: event.target.value })} placeholder="/home/lion/vulnlab-generator/laboratorio-de-vulnerabilidades" />
+              <input value={form.remoteProjectPath || ''} onChange={(event) => setForm({ ...form, remoteProjectPath: event.target.value })} placeholder="/home/lion/vulnlab-generator/VulnHub" />
             </label>
           </div>
           <div className="card-actions">

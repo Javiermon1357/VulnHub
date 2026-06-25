@@ -29,7 +29,7 @@ El modo `VM local/Arch` debe usarse solo con redes privadas como host-only, NAT 
 
 Desde la app usa `Eliminar` para cada laboratorio activo.
 
-También puedes limpiar manualmente proyectos de Laboratorio de Vulnerabilidades:
+También puedes limpiar manualmente proyectos de VulnHub:
 
 ```powershell
 docker ps -a --filter "name=vulnlab-"

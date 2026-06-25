@@ -1,9 +1,9 @@
 {
-  "name": "laboratorio-de-vulnerabilidades",
+  "name": "vulnhub",
   "version": "0.1.0",
   "description": "Aplicación local para generar laboratorios vulnerables educativos con Docker.",
   "main": "electron/main.js",
-  "author": "Laboratorio de Vulnerabilidades",
+  "author": "VulnHub",
   "license": "MIT",
   "type": "module",
   "scripts": {

@@ -3,7 +3,7 @@
 ## Flujo recomendado
 
 1. Arranca Docker Desktop en Windows.
-2. Abre Laboratorio de Vulnerabilidades.
+2. Abre VulnHub.
 3. En `Ajustes`, selecciona la IP de Windows accesible desde Arch.
 4. Lanza el laboratorio en modo `Acceso desde VM local/Arch`.
 5. Copia la URL para Arch.
@@ -13,7 +13,7 @@
 
 Si quieres que los contenedores se ejecuten directamente en Arch:
 
-1. Copia o sincroniza el proyecto en Arch, por ejemplo en `/home/lion/vulnlab-generator/laboratorio-de-vulnerabilidades`.
+1. Copia o sincroniza el proyecto en Arch, por ejemplo en `/home/lion/vulnlab-generator/VulnHub`.
 2. Instala Docker y Docker Compose plugin en Arch.
 3. Comprueba desde Windows:
 

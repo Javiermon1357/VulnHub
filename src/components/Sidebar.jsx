@@ -11,10 +11,10 @@ export default function Sidebar({ page, onNavigate }) {
   return (
     <aside className="sidebar">
       <div className="brand">
-        <span className="brand-mark">LV</span>
+        <span className="brand-mark">VH</span>
         <div>
-          <strong>Laboratorio de</strong>
-          <small>Vulnerabilidades</small>
+          <strong>VulnHub</strong>
+          <small>Local Labs</small>
         </div>
       </div>
       <nav>
