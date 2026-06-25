@@ -1,0 +1,30 @@
+{
+  "id": "lfi-basic",
+  "name": "LFI / Path Traversal Básico",
+  "category": "Web",
+  "description": "Lector de archivos vulnerable limitado al contenedor con archivos falsos controlados.",
+  "difficulty": ["easy", "medium"],
+  "tags": ["web", "lfi", "path-traversal"],
+  "owasp": ["A01:2021-Broken Access Control"],
+  "language": "Python",
+  "framework": "Flask",
+  "defaultPort": 8084,
+  "composeFile": "docker-compose.yml",
+  "entryUrl": "/",
+  "hasHints": true,
+  "hasSolution": true,
+  "flags": ["FLAG{LFI_BASIC}"],
+  "services": [{ "name": "web", "type": "public", "port": 8084 }],
+  "learningGoals": [
+    "Comprender path traversal en lectura de archivos",
+    "Practicar normalización y allowlist",
+    "Evitar exposición de archivos fuera del directorio permitido"
+  ],
+  "objective": "Lee el archivo falso que contiene la flag sin tocar el host.",
+  "safety": {
+    "localOnly": true,
+    "requiresInternet": false,
+    "dangerousHostMounts": false,
+    "privileged": false
+  }
+}

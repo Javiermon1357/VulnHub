@@ -1,0 +1,30 @@
+{
+  "id": "xss-reflected",
+  "name": "XSS Reflejado",
+  "category": "Web",
+  "description": "Búsqueda que refleja entrada del usuario sin escape y una ruta segura comparativa.",
+  "difficulty": ["easy", "medium"],
+  "tags": ["web", "xss", "reflected"],
+  "owasp": ["A03:2021-Injection"],
+  "language": "Python",
+  "framework": "Flask",
+  "defaultPort": 8082,
+  "composeFile": "docker-compose.yml",
+  "entryUrl": "/",
+  "hasHints": true,
+  "hasSolution": true,
+  "flags": ["FLAG{XSS_REFLECTED_BASIC}"],
+  "services": [{ "name": "web", "type": "public", "port": 8082 }],
+  "learningGoals": [
+    "Observar el reflejo directo de input en HTML",
+    "Entender escape contextual de salida",
+    "Comparar respuesta vulnerable y segura"
+  ],
+  "objective": "Demuestra ejecución de JavaScript controlado y localiza la flag en la página.",
+  "safety": {
+    "localOnly": true,
+    "requiresInternet": false,
+    "dangerousHostMounts": false,
+    "privileged": false
+  }
+}

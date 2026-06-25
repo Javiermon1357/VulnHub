@@ -1,0 +1,30 @@
+{
+  "id": "xss-stored",
+  "name": "XSS Almacenado",
+  "category": "Web",
+  "description": "Sistema de comentarios vulnerable que persiste HTML sin escape en SQLite.",
+  "difficulty": ["easy", "medium"],
+  "tags": ["web", "xss", "stored", "sqlite"],
+  "owasp": ["A03:2021-Injection"],
+  "language": "Python",
+  "framework": "Flask",
+  "defaultPort": 8083,
+  "composeFile": "docker-compose.yml",
+  "entryUrl": "/",
+  "hasHints": true,
+  "hasSolution": true,
+  "flags": ["FLAG{XSS_STORED_BASIC}"],
+  "services": [{ "name": "web", "type": "public", "port": 8083 }],
+  "learningGoals": [
+    "Distinguir XSS reflejado de XSS almacenado",
+    "Entender persistencia de payloads",
+    "Aplicar escape de salida al renderizar comentarios"
+  ],
+  "objective": "Inserta un comentario que se ejecute al recargar la página vulnerable.",
+  "safety": {
+    "localOnly": true,
+    "requiresInternet": false,
+    "dangerousHostMounts": false,
+    "privileged": false
+  }
+}

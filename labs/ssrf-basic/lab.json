@@ -1,0 +1,33 @@
+{
+  "id": "ssrf-basic",
+  "name": "SSRF Básico Controlado",
+  "category": "Web",
+  "description": "Servicio web que consulta URLs y un servicio interno ficticio no expuesto al host.",
+  "difficulty": ["medium"],
+  "tags": ["web", "ssrf", "internal-service"],
+  "owasp": ["A10:2021-Server-Side Request Forgery"],
+  "language": "Python",
+  "framework": "Flask",
+  "defaultPort": 8089,
+  "composeFile": "docker-compose.yml",
+  "entryUrl": "/",
+  "hasHints": true,
+  "hasSolution": true,
+  "flags": ["FLAG{SSRF_INTERNAL_SERVICE}"],
+  "services": [
+    { "name": "web", "type": "public", "port": 8089 },
+    { "name": "internal-service", "type": "internal", "port": 9000 }
+  ],
+  "learningGoals": [
+    "Entender acceso del servidor a redes internas",
+    "Diferenciar URL permitidas y bloqueadas",
+    "Aplicar allowlist de destinos"
+  ],
+  "objective": "Alcanza el endpoint interno http://internal-service:9000/secret desde la web vulnerable.",
+  "safety": {
+    "localOnly": true,
+    "requiresInternet": false,
+    "dangerousHostMounts": false,
+    "privileged": false
+  }
+}

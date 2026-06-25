@@ -1,0 +1,30 @@
+{
+  "id": "file-upload",
+  "name": "File Upload Vulnerable",
+  "category": "Web",
+  "description": "Subida de archivos con validación débil y almacenamiento aislado dentro del contenedor.",
+  "difficulty": ["easy", "medium"],
+  "tags": ["web", "upload", "validation"],
+  "owasp": ["A05:2021-Security Misconfiguration"],
+  "language": "Python",
+  "framework": "Flask",
+  "defaultPort": 8090,
+  "composeFile": "docker-compose.yml",
+  "entryUrl": "/",
+  "hasHints": true,
+  "hasSolution": true,
+  "flags": ["FLAG{FILE_UPLOAD_WEAK_VALIDATION}"],
+  "services": [{ "name": "web", "type": "public", "port": 8090 }],
+  "learningGoals": [
+    "Entender validación débil de extensiones",
+    "Distinguir almacenamiento de ejecución",
+    "Aplicar allowlist y nombres generados"
+  ],
+  "objective": "Sube un archivo con extensión doble aceptada por la validación vulnerable.",
+  "safety": {
+    "localOnly": true,
+    "requiresInternet": false,
+    "dangerousHostMounts": false,
+    "privileged": false
+  }
+}

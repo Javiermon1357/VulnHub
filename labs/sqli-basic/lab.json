@@ -1,0 +1,35 @@
+{
+  "id": "sqli-basic",
+  "name": "SQL Injection Básico",
+  "category": "Web",
+  "description": "Login y búsqueda vulnerables a SQL Injection con rutas seguras para comparar mitigaciones.",
+  "difficulty": ["easy", "medium", "hard"],
+  "tags": ["web", "sqli", "sqlite", "login"],
+  "owasp": ["A03:2021-Injection"],
+  "language": "Python",
+  "framework": "Flask",
+  "defaultPort": 8081,
+  "composeFile": "docker-compose.yml",
+  "entryUrl": "/",
+  "hasHints": true,
+  "hasSolution": true,
+  "flags": ["FLAG{SQLI_BASIC}"],
+  "users": [
+    { "username": "admin", "password": "admin123" },
+    { "username": "user1", "password": "password1" },
+    { "username": "user2", "password": "password2" }
+  ],
+  "services": [{ "name": "web", "type": "public", "port": 8081 }],
+  "learningGoals": [
+    "Entender cómo una consulta concatenada permite alterar la lógica SQL",
+    "Comparar consultas vulnerables con consultas parametrizadas",
+    "Practicar enumeración básica de datos en SQLite"
+  ],
+  "objective": "Accede como admin o extrae la flag desde la búsqueda vulnerable.",
+  "safety": {
+    "localOnly": true,
+    "requiresInternet": false,
+    "dangerousHostMounts": false,
+    "privileged": false
+  }
+}

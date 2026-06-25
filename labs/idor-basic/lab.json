@@ -1,0 +1,34 @@
+{
+  "id": "idor-basic",
+  "name": "IDOR Básico",
+  "category": "Control de acceso",
+  "description": "Perfiles ficticios consultables cambiando el identificador en URL.",
+  "difficulty": ["easy", "medium"],
+  "tags": ["web", "idor", "access-control"],
+  "owasp": ["A01:2021-Broken Access Control"],
+  "language": "Python",
+  "framework": "Flask",
+  "defaultPort": 8085,
+  "composeFile": "docker-compose.yml",
+  "entryUrl": "/",
+  "hasHints": true,
+  "hasSolution": true,
+  "flags": ["FLAG{IDOR_BASIC}"],
+  "users": [
+    { "username": "user1", "password": "password1" },
+    { "username": "user2", "password": "password2" }
+  ],
+  "services": [{ "name": "web", "type": "public", "port": 8085 }],
+  "learningGoals": [
+    "Entender referencias directas inseguras a objetos",
+    "Diferenciar autenticación de autorización",
+    "Aplicar comprobación de propietario del recurso"
+  ],
+  "objective": "Encuentra el perfil ajeno que contiene la flag.",
+  "safety": {
+    "localOnly": true,
+    "requiresInternet": false,
+    "dangerousHostMounts": false,
+    "privileged": false
+  }
+}

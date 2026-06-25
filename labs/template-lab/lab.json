@@ -1,0 +1,26 @@
+{
+  "id": "template-lab",
+  "name": "Template Lab",
+  "category": "Plantilla",
+  "description": "Plantilla mínima para crear nuevos laboratorios locales.",
+  "difficulty": ["easy"],
+  "tags": ["template", "starter"],
+  "owasp": ["A00:2021-Template"],
+  "language": "Python",
+  "framework": "Flask",
+  "defaultPort": 8099,
+  "composeFile": "docker-compose.yml",
+  "entryUrl": "/",
+  "hasHints": true,
+  "hasSolution": true,
+  "flags": ["FLAG{TEMPLATE_LAB}"],
+  "services": [{ "name": "web", "type": "public", "port": 8099 }],
+  "learningGoals": ["Usar esta estructura como base para nuevos laboratorios"],
+  "objective": "Copia esta carpeta o usa el asistente visual para crear un laboratorio.",
+  "safety": {
+    "localOnly": true,
+    "requiresInternet": false,
+    "dangerousHostMounts": false,
+    "privileged": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "type-juggling",
+  "name": "Type Juggling PHP",
+  "category": "Lógica de autenticación",
+  "description": "Login PHP con comparación débil y ruta segura con comparación estricta.",
+  "difficulty": ["easy", "medium"],
+  "tags": ["php", "type-juggling", "auth"],
+  "owasp": ["A07:2021-Identification and Authentication Failures"],
+  "language": "PHP",
+  "framework": "PHP Apache",
+  "defaultPort": 8087,
+  "composeFile": "docker-compose.yml",
+  "entryUrl": "/",
+  "hasHints": true,
+  "hasSolution": true,
+  "flags": ["FLAG{PHP_TYPE_JUGGLING}"],
+  "services": [{ "name": "web", "type": "public", "port": 8087 }],
+  "learningGoals": [
+    "Comprender comparación débil frente a estricta en PHP",
+    "Reconocer cadenas numéricas especiales",
+    "Aplicar hash_equals y validación de tipos"
+  ],
+  "objective": "Supera la comparación débil sin conocer el token real.",
+  "safety": {
+    "localOnly": true,
+    "requiresInternet": false,
+    "dangerousHostMounts": false,
+    "privileged": false
+  }
+}

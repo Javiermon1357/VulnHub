@@ -1,0 +1,10 @@
+services:
+  web:
+    build: .
+    container_name: vulnlab-idor-basic-web
+    ports:
+      - "${VULNLAB_BIND_IP:-127.0.0.1}:${VULNLAB_PORT:-8085}:5000"
+    environment:
+      - VULNLAB_MODE=${VULNLAB_MODE:-learning}
+      - VULNLAB_DIFFICULTY=${VULNLAB_DIFFICULTY:-easy}
+    restart: unless-stopped

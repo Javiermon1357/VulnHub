@@ -1,0 +1,30 @@
+{
+  "id": "padding-oracle",
+  "name": "Padding Oracle Básico",
+  "category": "Criptografía",
+  "description": "Simulación controlada de cookie cifrada con errores distinguibles de padding.",
+  "difficulty": ["medium", "hard"],
+  "tags": ["crypto", "padding-oracle", "web"],
+  "owasp": ["A02:2021-Cryptographic Failures"],
+  "language": "Python",
+  "framework": "Flask",
+  "defaultPort": 8086,
+  "composeFile": "docker-compose.yml",
+  "entryUrl": "/",
+  "hasHints": true,
+  "hasSolution": true,
+  "flags": ["FLAG{PADDING_ORACLE_BASIC}"],
+  "services": [{ "name": "web", "type": "public", "port": 8086 }],
+  "learningGoals": [
+    "Entender qué es un oráculo de padding",
+    "Ver cómo errores distintos filtran información",
+    "Comparar respuestas vulnerables con una respuesta segura genérica"
+  ],
+  "objective": "Analiza las respuestas del endpoint oracle y recupera la información protegida en el entorno local.",
+  "safety": {
+    "localOnly": true,
+    "requiresInternet": false,
+    "dangerousHostMounts": false,
+    "privileged": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "insecure-deserialization",
+  "name": "Insecure Deserialization",
+  "category": "Web",
+  "description": "Deserialización Python pickle limitada al contenedor y comparación con JSON validado.",
+  "difficulty": ["medium", "hard"],
+  "tags": ["python", "pickle", "deserialization"],
+  "owasp": ["A08:2021-Software and Data Integrity Failures"],
+  "language": "Python",
+  "framework": "Flask",
+  "defaultPort": 8088,
+  "composeFile": "docker-compose.yml",
+  "entryUrl": "/",
+  "hasHints": true,
+  "hasSolution": true,
+  "flags": ["FLAG{INSECURE_DESERIALIZATION}"],
+  "services": [{ "name": "web", "type": "public", "port": 8088 }],
+  "learningGoals": [
+    "Entender por qué no se debe deserializar entrada no confiable",
+    "Comparar pickle con JSON validado",
+    "Mantener el impacto limitado al contenedor"
+  ],
+  "objective": "Manipula un perfil serializado para conseguir rol admin en el laboratorio.",
+  "safety": {
+    "localOnly": true,
+    "requiresInternet": false,
+    "dangerousHostMounts": false,
+    "privileged": false
+  }
+}

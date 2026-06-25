@@ -1,0 +1,19 @@
+services:
+  web:
+    build: .
+    container_name: vulnlab-ssrf-basic-web
+    ports:
+      - "${VULNLAB_BIND_IP:-127.0.0.1}:${VULNLAB_PORT:-8089}:5000"
+    environment:
+      - VULNLAB_MODE=${VULNLAB_MODE:-learning}
+      - VULNLAB_DIFFICULTY=${VULNLAB_DIFFICULTY:-medium}
+    depends_on:
+      - internal-service
+    restart: unless-stopped
+  internal-service:
+    build: .
+    container_name: vulnlab-ssrf-basic-internal
+    command: ["python", "internal_service.py"]
+    expose:
+      - "9000"
+    restart: unless-stopped
