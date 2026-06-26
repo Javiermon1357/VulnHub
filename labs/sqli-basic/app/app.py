@@ -40,18 +40,8 @@ init_db()
 
 STYLE = """
 <style>
-:root{color-scheme:dark;--bg:#08111f;--panel:#111c2e;--panel2:#16243a;--line:#26364f;--text:#edf4ff;--muted:#9fb1c8;--brand:#38bdf8;--brand2:#818cf8;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24}
-*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at top left,#193765 0,#08111f 42%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
-a{color:#7dd3fc}.shell{max-width:1180px;margin:0 auto;padding:34px 24px 64px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch;margin-bottom:22px}
-.card{background:linear-gradient(180deg,rgba(17,28,46,.96),rgba(10,18,32,.96));border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 22px 70px rgba(0,0,0,.35)}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #2b72a0;background:#0b3550;color:#bae6fd;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
-h1{font-size:44px;line-height:1;margin:16px 0 10px}h2{margin:0 0 12px;font-size:24px}h3{margin:0 0 10px}.lead{color:#c9d7eb;font-size:17px;line-height:1.6}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.stack{display:grid;gap:16px}
-form{display:grid;gap:12px}label{display:grid;gap:7px;color:#c9d7eb;font-weight:700}input{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#08111f;color:var(--text);outline:none}input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(56,189,248,.18)}
-button{border:0;border-radius:14px;padding:12px 16px;color:#04111d;background:linear-gradient(135deg,var(--brand),var(--brand2));font-weight:900;cursor:pointer}.ghost{display:inline-flex;align-items:center;justify-content:center;color:var(--text);background:#1c2b42;border:1px solid var(--line);text-decoration:none;border-radius:14px;padding:12px 16px;font-weight:800}
-.actions{display:flex;flex-wrap:wrap;gap:10px}.pillrow{display:flex;flex-wrap:wrap;gap:8px}.pill{display:inline-flex;border-radius:999px;padding:6px 10px;background:#1f2d44;color:#cbd5e1;font-size:12px;font-weight:800}.pill.ok{background:#064e3b;color:#a7f3d0}.pill.warn{background:#713f12;color:#fde68a}
-.result{white-space:pre-wrap;overflow:auto;border:1px solid var(--line);border-radius:18px;background:#07101d;color:#dbeafe;padding:16px;min-height:86px}.query{color:#fde68a}.table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px}.table th,.table td{border-bottom:1px solid var(--line);padding:12px;text-align:left}.table th{color:#9fb1c8;background:#101b2d}.table tr:hover td{background:#13233a}
-.guide{display:grid;gap:10px}.step{display:flex;gap:10px;align-items:flex-start}.num{display:grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:#1d4ed8;color:white;font-weight:900}.footer{margin-top:22px;color:#91a4bd;font-size:13px}
-@media(max-width:900px){.hero,.grid{grid-template-columns:1fr}h1{font-size:34px}}
+:root{color-scheme:light;--bg:#f5f1ea;--paper:#fff;--ink:#1f2933;--muted:#737982;--line:#e1d9cc;--green:#2f6f62;--dark:#20272f;--cream:#faf7f1;--soft:#f8f5ef;--shadow:0 22px 70px rgba(31,41,51,.10);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(circle at 15% 0%,rgba(47,111,98,.12),transparent 34rem),linear-gradient(180deg,#fbf8f3,var(--bg));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit}button,input,textarea,select{font:inherit}.shell{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:34px 0 64px}.hero,.grid{display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:start}.card{background:rgba(255,255,255,.82);border:1px solid rgba(31,41,51,.08);border-radius:30px;padding:26px;box-shadow:var(--shadow)}.card.subtle{background:#fbfaf7}.eyebrow{display:inline-flex;color:var(--green);background:rgba(47,111,98,.08);border:1px solid rgba(47,111,98,.13);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:.08em}h1{font-size:clamp(36px,5vw,58px);line-height:.95;letter-spacing:-.065em;margin:18px 0 12px}h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.045em;margin:0 0 12px}h3{margin:0 0 10px;letter-spacing:-.02em}.lead,.muted{color:var(--muted);line-height:1.7}.guide,.steps,.section-note{display:grid;gap:10px}.step,.note{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:14px;border-radius:18px;background:var(--soft);border:1px solid rgba(31,41,51,.06)}.num{display:inline-flex;color:var(--green);font-weight:850}.note b{color:var(--green);font-size:13px}.note span,.step span:last-child{color:var(--muted);font-size:14px;line-height:1.45}form{display:grid;gap:13px;margin:16px 0}.field,label{display:grid;gap:8px;color:#303842;font-size:13px;font-weight:800}input,textarea,select{border:1px solid #ddd7cc;background:#fbfaf7;border-radius:15px;padding:13px 14px;outline:0;width:100%;color:var(--ink)}textarea{min-height:96px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:rgba(47,111,98,.45);box-shadow:0 0 0 4px rgba(47,111,98,.08)}button,.ghost{border:0;background:var(--dark);color:white;border-radius:15px;padding:13px 15px;font-weight:850;text-decoration:none;cursor:pointer}.ghost{display:inline-flex;align-items:center;justify-content:center;background:white;color:var(--ink);border:1px solid #ddd7cc}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.result,pre,code{white-space:pre-wrap;word-break:break-word;border:1px solid #e3ded5;border-radius:18px;background:#fbfaf7;color:#303842;padding:16px;overflow:auto}.profile,.box,.comment,.document{background:#fbfaf7;border:1px solid #e3ded5;border-radius:22px;padding:18px}.comments,.files{display:grid;gap:12px}.row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #e3ded5;padding:0 0 10px}.row:last-child{border-bottom:0}.table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:18px;background:#fff}.table th,.table td{border-bottom:1px solid #eee8de;padding:12px;text-align:left}.table th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:#f8f5ef}.pillrow{display:flex;flex-wrap:wrap;gap:8px}.pill{display:inline-flex;border-radius:999px;padding:7px 11px;background:#eef3f1;color:#2f6f62;font-size:12px;font-weight:850}.blog-frame{background:#fbfaf7;border:1px solid #e9e2d8;border-radius:30px;padding:26px}.blog-nav{height:58px;border-bottom:1px solid #e9e2d8;display:flex;align-items:center;justify-content:space-between}.blog-nav b{font-family:Georgia,serif;font-size:24px;letter-spacing:-.04em}.blog-main{display:grid;grid-template-columns:1fr 320px;gap:28px;padding-top:28px}.blog-content h1,.blog-content h2{font-family:Georgia,serif}.toolbar{background:white;border:1px solid #e4e1da;border-radius:20px;padding:13px;display:flex;gap:10px;margin-bottom:18px}.toolbar input{flex:1}.sidebar-list{display:grid;gap:8px}.sidebar-list span,.sidebar-list a{display:block;padding:12px 14px;border-radius:14px;background:#f8f5ef;color:#69737e;text-decoration:none;font-weight:750}.sidebar-list .active{background:#eef3f1;color:var(--ink)}.footer{color:var(--muted);font-size:13px;margin-top:22px}@media(max-width:900px){.hero,.grid,.blog-main{grid-template-columns:1fr}.shell{width:min(100% - 24px,1120px);padding-top:18px}.toolbar{flex-direction:column}h1{font-size:34px}.note,.step{grid-template-columns:1fr}}
 </style>
 """
 
@@ -80,26 +70,19 @@ def layout(content, result="", query="", table_rows=None):
           <section class="hero">
             <div class="card">
               <span class="eyebrow">Laboratorio Web · SQL Injection</span>
-              <h1>Web Shop Vulnerable</h1>
-              <p class="lead">Practica SQL Injection en un escenario con sentido: una tienda con login y catálogo de productos. El objetivo es localizar información interna que no debería aparecer en búsquedas públicas.</p>
+              <h1>Northwind Client Portal</h1>
+              <p class="lead">Portal privado para clientes B2B con acceso a pedidos, facturas y catalogo comercial.</p>
               <div class="pillrow">
-                <span class="pill ok">Usuarios: admin/admin123 · user1/password1</span>
-                <span class="pill warn">Flag: producto interno oculto</span>
+                <span class="pill">Acceso de clientes</span>
+                <span class="pill">Catalogo comercial</span>
               </div>
             </div>
-            <aside class="card guide">
-              <h2>Guía de práctica</h2>
-              <div class="step"><span class="num">1</span><span>Prueba el login con usuarios de demo y observa la consulta generada.</span></div>
-              <div class="step"><span class="num">2</span><span>Usa la búsqueda como catálogo público: busca <strong>keyboard</strong>, <strong>mouse</strong> o <strong>monitor</strong>.</span></div>
-              <div class="step"><span class="num">3</span><span>El reto es hacer que la búsqueda devuelva productos internos que deberían estar ocultos.</span></div>
-              <div class="step"><span class="num">4</span><span>Compara el comportamiento con la versión segura parametrizada.</span></div>
-            </aside>
+            <aside class="card guide"><h2>Estado del servicio</h2><div class="step"><span class="num">Login</span><span>Acceso para clientes y personal interno.</span></div><div class="step"><span class="num">Stock</span><span>Catalogo comercial de productos publicados.</span></div><div class="step"><span class="num">Panel</span><span>Vista revisada disponible para validacion interna.</span></div></aside>
           </section>
           {content}
           {"<section class='card'><h2>Resultado</h2><pre class='result'>" + escape(result) + "</pre></section>" if result else ""}
-          {"<section class='card'><h2>Consulta ejecutada</h2><pre class='result query'>" + escape(query) + "</pre></section>" if query else ""}
           {"<section class='card'><h2>Productos encontrados</h2>" + rows + "</section>" if rows else ""}
-          <p class="footer">Laboratorio local y autorizado. La versión vulnerable concatena entrada de usuario; la versión segura usa parámetros.</p>
+          <p class="footer">Laboratorio local y autorizado. La versión principal concatena entrada de usuario; la versión segura usa parámetros.</p>
         </main></body></html>
         """
     )
@@ -110,7 +93,7 @@ def index():
     content = """
     <section class="grid">
       <div class="card">
-        <h2>Login vulnerable</h2>
+        <h2>Acceso de cliente</h2>
         <p class="muted">Simula el acceso de una tienda. La consulta se construye concatenando usuario y contraseña.</p>
         <form method="post" action="/login">
           <label>Usuario<input name="username" placeholder="admin"></label>
@@ -119,7 +102,7 @@ def index():
         </form>
       </div>
       <div class="card">
-        <h2>Búsqueda de catálogo vulnerable</h2>
+        <h2>Búsqueda de catálogo principal</h2>
         <p class="muted">Busca productos publicados. El fallo está en que el filtro SQL también puede revelar filas internas.</p>
         <form method="get" action="/search">
           <label>Texto de búsqueda<input name="q" placeholder="keyboard"></label>
@@ -145,8 +128,8 @@ def login():
 def index_content():
     return """
     <section class="grid">
-      <div class="card"><h2>Login vulnerable</h2><form method="post" action="/login"><label>Usuario<input name="username"></label><label>Contraseña<input name="password" type="password"></label><button>Entrar</button></form></div>
-      <div class="card"><h2>Búsqueda de catálogo vulnerable</h2><form method="get" action="/search"><label>Texto de búsqueda<input name="q" placeholder="keyboard"></label><button>Buscar productos</button></form><div class="actions"><a class="ghost" href="/safe">Ver versión segura</a></div></div>
+      <div class="card"><h2>Acceso de cliente</h2><form method="post" action="/login"><label>Usuario<input name="username"></label><label>Contraseña<input name="password" type="password"></label><button>Entrar</button></form></div>
+      <div class="card"><h2>Búsqueda de catálogo principal</h2><form method="get" action="/search"><label>Texto de búsqueda<input name="q" placeholder="keyboard"></label><button>Buscar productos</button></form><div class="actions"><a class="ghost" href="/safe">Ver versión segura</a></div></div>
     </section>
     """
 
@@ -156,7 +139,7 @@ def search():
     q = request.args.get("q", "")
     query = f"SELECT name, category, price, description, internal_note FROM products WHERE internal_note = '' AND name LIKE '%{q}%'"
     rows = db().execute(query).fetchall()
-    result = f"{len(rows)} producto(s) encontrados. La búsqueda representa un catálogo público; la meta es romper ese filtro y revelar filas internas."
+    result = f"{len(rows)} producto(s) encontrados en el catalogo."
     return layout(index_content(), result=result, query=query, table_rows=rows)
 
 
@@ -176,9 +159,9 @@ def safe():
       <p class="muted">Aquí el texto del usuario viaja como dato, no como parte del SQL. Los productos internos no se filtran aunque la entrada contenga comillas o operadores.</p>
       <form method="post">
         <label>Texto de búsqueda<input name="q" placeholder="keyboard"></label>
-        <button>Buscar de forma segura</button>
+        <button>Buscar</button>
       </form>
-      <div class="actions"><a class="ghost" href="/">Volver al vulnerable</a></div>
+      <div class="actions"><a class="ghost" href="/">Volver</a></div>
     </section>
     """
     return layout(content, result=message, query=query if message else "", table_rows=rows if rows else None)

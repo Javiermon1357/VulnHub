@@ -5,8 +5,8 @@ app = Flask(__name__)
 
 STYLE = """
 <style>
-:root{color-scheme:dark;--bg:#08111f;--panel:#111c2e;--line:#26364f;--text:#edf4ff;--muted:#9fb1c8;--brand:#38bdf8;--brand2:#818cf8;--warn:#fbbf24}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top left,#1d3768 0,#08111f 44%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}.shell{max-width:1100px;margin:0 auto;padding:34px 24px 64px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.card{border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,rgba(17,28,46,.96),rgba(10,18,32,.96));padding:24px;box-shadow:0 22px 70px rgba(0,0,0,.35)}h1{font-size:42px;margin:14px 0 10px}.lead{color:#c9d7eb;line-height:1.6}.eyebrow{display:inline-flex;border-radius:999px;padding:7px 11px;background:#0b3550;color:#bae6fd;font-weight:900;font-size:12px;text-transform:uppercase}input{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px;background:#08111f;color:var(--text)}button,.ghost{border:0;border-radius:14px;padding:12px 16px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#04111d;font-weight:900;text-decoration:none;cursor:pointer}.ghost{display:inline-flex;background:#1c2b42;color:var(--text);border:1px solid var(--line)}form{display:grid;gap:12px}.result{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:#07101d;padding:16px;min-height:80px}.muted{color:var(--muted)}.steps{display:grid;gap:12px}.step{display:flex;gap:10px}.num{display:grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:#1d4ed8;font-weight:900}@media(max-width:850px){.grid{grid-template-columns:1fr}h1{font-size:34px}}
+:root{color-scheme:light;--bg:#f5f1ea;--paper:#fff;--ink:#1f2933;--muted:#737982;--line:#e1d9cc;--green:#2f6f62;--dark:#20272f;--cream:#faf7f1;--soft:#f8f5ef;--shadow:0 22px 70px rgba(31,41,51,.10);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(circle at 15% 0%,rgba(47,111,98,.12),transparent 34rem),linear-gradient(180deg,#fbf8f3,var(--bg));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit}button,input,textarea,select{font:inherit}.shell{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:34px 0 64px}.hero,.grid{display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:start}.card{background:rgba(255,255,255,.82);border:1px solid rgba(31,41,51,.08);border-radius:30px;padding:26px;box-shadow:var(--shadow)}.card.subtle{background:#fbfaf7}.eyebrow{display:inline-flex;color:var(--green);background:rgba(47,111,98,.08);border:1px solid rgba(47,111,98,.13);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:.08em}h1{font-size:clamp(36px,5vw,58px);line-height:.95;letter-spacing:-.065em;margin:18px 0 12px}h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.045em;margin:0 0 12px}h3{margin:0 0 10px;letter-spacing:-.02em}.lead,.muted{color:var(--muted);line-height:1.7}.guide,.steps,.section-note{display:grid;gap:10px}.step,.note{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:14px;border-radius:18px;background:var(--soft);border:1px solid rgba(31,41,51,.06)}.num{display:inline-flex;color:var(--green);font-weight:850}.note b{color:var(--green);font-size:13px}.note span,.step span:last-child{color:var(--muted);font-size:14px;line-height:1.45}form{display:grid;gap:13px;margin:16px 0}.field,label{display:grid;gap:8px;color:#303842;font-size:13px;font-weight:800}input,textarea,select{border:1px solid #ddd7cc;background:#fbfaf7;border-radius:15px;padding:13px 14px;outline:0;width:100%;color:var(--ink)}textarea{min-height:96px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:rgba(47,111,98,.45);box-shadow:0 0 0 4px rgba(47,111,98,.08)}button,.ghost{border:0;background:var(--dark);color:white;border-radius:15px;padding:13px 15px;font-weight:850;text-decoration:none;cursor:pointer}.ghost{display:inline-flex;align-items:center;justify-content:center;background:white;color:var(--ink);border:1px solid #ddd7cc}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.result,pre,code{white-space:pre-wrap;word-break:break-word;border:1px solid #e3ded5;border-radius:18px;background:#fbfaf7;color:#303842;padding:16px;overflow:auto}.profile,.box,.comment,.document{background:#fbfaf7;border:1px solid #e3ded5;border-radius:22px;padding:18px}.comments,.files{display:grid;gap:12px}.row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #e3ded5;padding:0 0 10px}.row:last-child{border-bottom:0}.table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:18px;background:#fff}.table th,.table td{border-bottom:1px solid #eee8de;padding:12px;text-align:left}.table th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:#f8f5ef}.pillrow{display:flex;flex-wrap:wrap;gap:8px}.pill{display:inline-flex;border-radius:999px;padding:7px 11px;background:#eef3f1;color:#2f6f62;font-size:12px;font-weight:850}.blog-frame{background:#fbfaf7;border:1px solid #e9e2d8;border-radius:30px;padding:26px}.blog-nav{height:58px;border-bottom:1px solid #e9e2d8;display:flex;align-items:center;justify-content:space-between}.blog-nav b{font-family:Georgia,serif;font-size:24px;letter-spacing:-.04em}.blog-main{display:grid;grid-template-columns:1fr 320px;gap:28px;padding-top:28px}.blog-content h1,.blog-content h2{font-family:Georgia,serif}.toolbar{background:white;border:1px solid #e4e1da;border-radius:20px;padding:13px;display:flex;gap:10px;margin-bottom:18px}.toolbar input{flex:1}.sidebar-list{display:grid;gap:8px}.sidebar-list span,.sidebar-list a{display:block;padding:12px 14px;border-radius:14px;background:#f8f5ef;color:#69737e;text-decoration:none;font-weight:750}.sidebar-list .active{background:#eef3f1;color:var(--ink)}.footer{color:var(--muted);font-size:13px;margin-top:22px}@media(max-width:900px){.hero,.grid,.blog-main{grid-template-columns:1fr}.shell{width:min(100% - 24px,1120px);padding-top:18px}.toolbar{flex-direction:column}h1{font-size:34px}.note,.step{grid-template-columns:1fr}}
 </style>
 """
 
@@ -18,18 +18,12 @@ def page(body, result=""):
       <section class="grid">
         <div class="card">
           <span class="eyebrow">Laboratorio Web · XSS Reflejado</span>
-          <h1>Buscador de soporte</h1>
-          <p class="lead">Simula un buscador que refleja el texto consultado en la página de resultados. La vulnerabilidad aparece cuando la salida no se escapa antes de renderizar HTML.</p>
+          <h1>Archivo editorial</h1>
+          <p class="lead">Busca articulos, notas de producto y comentarios publicados por la comunidad.</p>
           {body}
           <div class="result">{result}</div>
         </div>
-        <aside class="card steps">
-          <h2>Qué practicar</h2>
-          <div class="step"><span class="num">1</span><span>Busca texto normal, por ejemplo <strong>factura</strong>.</span></div>
-          <div class="step"><span class="num">2</span><span>Observa que el valor aparece dentro del HTML de respuesta.</span></div>
-          <div class="step"><span class="num">3</span><span>Prueba una etiqueta HTML controlada y compara con la ruta segura.</span></div>
-          <p class="muted">Flag de laboratorio: FLAG{{XSS_REFLECTED_BASIC}}</p>
-        </aside>
+        <aside class="card steps"><h2>Secciones</h2><div class="step"><span class="num">Notas</span><span>Historias breves sobre producto y dise?o.</span></div><div class="step"><span class="num">Archivo</span><span>B?squeda por tema, autor o palabra clave.</span></div><div class="step"><span class="num">Lectores</span><span>Contenido visible en la p?gina de resultados.</span></div></aside>
       </section>
     </main></body></html>
     """
@@ -40,12 +34,12 @@ def index():
     q = request.args.get("q", "")
     form = """
     <form>
-      <input name="q" placeholder="Buscar en soporte: factura, envío, garantía">
-      <button>Buscar vulnerable</button>
+      <input name="q" placeholder="Buscar articulos: diseno, producto, cultura">
+      <button>Buscar</button>
     </form>
-    <p><a class="ghost" href="/safe?q=factura">Probar versión segura</a></p>
+    <p><a class="ghost" href="/safe?q=dise?o">Buscador revisado</a></p>
     """
-    result = f"<h2>Resultados para: {q}</h2><p>No hay artículos exactos, pero tu búsqueda queda reflejada.</p>" if q else "<p class='muted'>Introduce una búsqueda para ver cómo se refleja.</p>"
+    result = f"<h2>Resultados para: {q}</h2><p>No hay articulos exactos para esta busqueda.</p>" if q else "<p class='muted'>Introduce una busqueda para consultar el archivo editorial.</p>"
     return page(form, result)
 
 
@@ -54,12 +48,12 @@ def safe():
     q = escape(request.args.get("q", ""))
     form = """
     <form action="/safe">
-      <input name="q" placeholder="Buscar de forma segura">
-      <button>Buscar seguro</button>
+      <input name="q" placeholder="Buscar">
+      <button>Buscar</button>
     </form>
-    <p><a class="ghost" href="/">Volver al vulnerable</a></p>
+    <p><a class="ghost" href="/">Volver</a></p>
     """
-    return page(form, f"<h2>Resultados seguros para: {q}</h2><p>La salida está escapada antes de renderizarse.</p>")
+    return page(form, f"<h2>Resultados para: {q}</h2><p>El archivo no contiene coincidencias exactas.</p>")
 
 
 if __name__ == "__main__":
